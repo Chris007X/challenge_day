@@ -1,0 +1,15 @@
+<div class="screen-2-content">
+  <p class="screen-prompt">Quel est votre prochain horizon&nbsp;?</p>
+  <div class="goal-input-wrapper">
+    <input type="text"
+           class="goal-input"
+           placeholder="Courir un marathon, apprendre le piano, organiser mon voyage..."
+           data-onboarding-target="goalInput"
+           data-action="keydown.enter->onboarding#submitGoal" />
+    <button class="btn-continue"
+            data-action="click->onboarding#submitGoal">
+      <i class="fa-solid fa-arrow-right"></i>
+    </button>
+  </div>
+  <p class="screen-hint">Tapez n'importe quelle intention, grande ou petite</p>
+</div>

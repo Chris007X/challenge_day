@@ -1,0 +1,76 @@
+<% content_for :title, @goal.title %>
+
+<div class="goal-show container-fluid px-3 pt-3">
+  <!-- En-tête -->
+  <div class="goal-show__header">
+    <%= link_to later_path, class: "back-link" do %>
+      <i class="fa-solid fa-chevron-left me-1"></i>Retour
+    <% end %>
+    <div class="goal-show__title-row">
+      <h1 class="goal-show__title"><%= @goal.title %></h1>
+      <div class="goal-show__actions">
+        <%= link_to edit_goal_path(@goal), class: "btn-icon" do %>
+          <i class="fa-solid fa-pen"></i>
+        <% end %>
+      </div>
+    </div>
+
+    <% if @goal.description.present? %>
+      <p class="goal-show__description"><%= @goal.description %></p>
+    <% end %>
+
+    <!-- Progress global -->
+    <div class="goal-progress-full" id="goal-progress-<%= @goal.id %>">
+      <%= render "goals/progress_bar", goal: @goal %>
+      <div class="goal-progress-full__info">
+        <span class="goal-progress-full__pct"><%= @goal.progress_percentage.to_i %>% accompli</span>
+        <span class="goal-progress-full__pts"><%= @goal.total_points %> pts</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Vue 3D (toggle) -->
+  <div class="view-toggle">
+    <button class="btn-view-toggle active" data-action="click->spiral3d#show2D" id="btn-2d">
+      <i class="fa-solid fa-list"></i> Liste
+    </button>
+    <button class="btn-view-toggle" data-action="click->spiral3d#show3D" id="btn-3d">
+      <i class="fa-solid fa-cube"></i> 3D
+    </button>
+  </div>
+
+  <!-- Container 3D -->
+  <div id="spiral-3d-view"
+       data-controller="spiral3d"
+       data-spiral3d-steps-value="<%= @steps.map { |s| { id: s.id, title: s.title, status: s.status, difficulty: s.difficulty } }.to_json %>"
+       style="display:none; height: 300px; margin-bottom: 1rem;">
+  </div>
+
+  <!-- Étapes -->
+  <div id="steps-container">
+    <% if @goal.ai_generated_steps && @steps.empty? %>
+      <%= render "goals/loading_steps" %>
+      <turbo-stream-source src="<%= Turbo::StreamsChannel.channel_for("goal_#{@goal.id}_steps") %>"></turbo-stream-source>
+    <% else %>
+      <%= render "steps/steps_list", goal: @goal, steps: @steps %>
+    <% end %>
+  </div>
+
+  <!-- Offres marques -->
+  <% if @brand_offers.any? %>
+    <section class="brand-section mt-4">
+      <h3 class="section-title">
+        <i class="fa-solid fa-tag me-2"></i>Offres partenaires
+      </h3>
+      <div class="brand-offers-list">
+        <% @brand_offers.each do |offer| %>
+          <div class="brand-offer-card">
+            <span class="brand-offer-card__brand"><%= offer.brand.name %></span>
+            <p class="brand-offer-card__title"><%= offer.title %></p>
+            <span class="brand-offer-card__pts"><%= offer.points_required %> pts requis</span>
+          </div>
+        <% end %>
+      </div>
+    </section>
+  <% end %>
+</div>

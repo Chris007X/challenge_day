@@ -1,1 +1,89 @@
-// Specific CSS for your home-page
+// Snail-R landing page
+.home-hero {
+  position: relative;
+  min-height: calc(100vh - 56px);
+  background: $snailr-deep;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+#home-spiral-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.home-content {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  color: white;
+  padding: 2rem;
+  max-width: 600px;
+}
+
+.home-logo {
+  font-size: 4rem;
+  margin-bottom: 0.5rem;
+  animation: homeFloat 3s ease-in-out infinite;
+}
+
+.home-title {
+  font-size: 3.5rem;
+  font-weight: 900;
+  background: linear-gradient(135deg, $snailr-gold, lighten($snailr-gold, 20%));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.02em;
+}
+
+.home-tagline {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: rgba(white, 0.8);
+  margin-bottom: 1rem;
+}
+
+.home-desc {
+  color: rgba(white, 0.6);
+  font-size: 0.95rem;
+  line-height: 1.8;
+  margin-bottom: 2rem;
+}
+
+.home-cta {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 2.5rem;
+}
+
+.home-features {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.home-feature {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(white, 0.6);
+  font-size: 0.85rem;
+
+  i { color: $snailr-gold; }
+}
+
+@keyframes homeFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}

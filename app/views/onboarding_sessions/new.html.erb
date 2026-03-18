@@ -1,0 +1,36 @@
+<% content_for :fullscreen, true %>
+<% content_for :title, "Snail-R — Votre prochain horizon" %>
+
+<div data-controller="onboarding"
+     data-onboarding-token-value=""
+     data-onboarding-current-screen-value="1"
+     class="onboarding-wrapper">
+
+  <!-- Écran 1: Le Vide Fertile -->
+  <div class="onboarding-screen active" data-onboarding-target="screen" data-screen="1">
+    <%= render "onboarding_sessions/screen_1" %>
+  </div>
+
+  <!-- Écran 2: Le Premier Souffle -->
+  <div class="onboarding-screen" data-onboarding-target="screen" data-screen="2">
+    <%= render "onboarding_sessions/screen_2" %>
+  </div>
+
+  <!-- Écran 3: La Spirale de Sens -->
+  <div class="onboarding-screen" data-onboarding-target="screen" data-screen="3">
+    <%= render "onboarding_sessions/screen_3" %>
+  </div>
+
+  <!-- Écran 4: Quiz Flash -->
+  <div class="onboarding-screen" data-onboarding-target="screen" data-screen="4">
+    <%= render "onboarding_sessions/screen_4" %>
+  </div>
+
+  <!-- Écran 5: L'Ancrage -->
+  <div class="onboarding-screen" data-onboarding-target="screen" data-screen="5">
+    <%= render "onboarding_sessions/screen_5" %>
+  </div>
+
+  <!-- Canvas partagé pour la spirale -->
+  <canvas id="fibonacci-canvas" data-onboarding-target="spiralCanvas"></canvas>
+</div>

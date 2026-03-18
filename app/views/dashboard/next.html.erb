@@ -1,0 +1,22 @@
+<% content_for :title, "Ensuite — Snail-R" %>
+
+<div class="container-fluid px-3 pt-3">
+  <div class="dashboard-header">
+    <h1 class="dashboard-title">Ensuite</h1>
+    <p class="dashboard-date">Vos prochains défis</p>
+  </div>
+
+  <% if @goals.any? %>
+    <div class="goals-list">
+      <% @goals.each do |goal| %>
+        <%= render "goals/goal_card", goal: goal %>
+      <% end %>
+    </div>
+  <% else %>
+    <div class="empty-state">
+      <i class="fa-solid fa-calendar-plus empty-icon"></i>
+      <p>Aucun objectif à moyen terme</p>
+      <%= link_to "Planifier un objectif", new_goal_path(term: :medium), class: "btn btn-snailr" %>
+    </div>
+  <% end %>
+</div>

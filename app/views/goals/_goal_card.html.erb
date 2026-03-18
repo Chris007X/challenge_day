@@ -1,0 +1,27 @@
+<div class="goal-card" id="goal-card-<%= goal.id %>">
+  <%= link_to goal_path(goal), class: "goal-card__link" do %>
+    <div class="goal-card__header">
+      <div class="goal-card__meta">
+        <% if goal.category %>
+          <span class="goal-category">
+            <i class="<%= goal.category.icon %>"></i>
+            <%= goal.category.name %>
+          </span>
+        <% end %>
+        <span class="goal-term goal-term--<%= goal.term %>">
+          <%= goal.term == "short" ? "Aujourd'hui" : goal.term == "medium" ? "Moyen terme" : "Long terme" %>
+        </span>
+      </div>
+      <span class="goal-status goal-status--<%= goal.status %>"></span>
+    </div>
+
+    <h3 class="goal-card__title"><%= goal.title %></h3>
+
+    <div class="goal-card__footer" id="goal-progress-<%= goal.id %>">
+      <%= render "goals/progress_bar", goal: goal %>
+      <span class="goal-card__steps-count">
+        <%= goal.steps.completed.count %>/<%= goal.steps.count %> étapes
+      </span>
+    </div>
+  <% end %>
+</div>

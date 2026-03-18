@@ -1,6 +1,4 @@
 // Define variables for your color scheme
-
-// For example:
 $red: #FD1015;
 $blue: #0D6EFD;
 $yellow: #FFC65A;
@@ -8,3 +6,22 @@ $orange: #E67E22;
 $green: #1EDD88;
 $gray: #0E0000;
 $light-gray: #F4F4F4;
+
+// Snail-R brand palette
+$snailr-gold: #D4A843;
+$snailr-deep: #1A1A2E;
+$snailr-spiral: #6C63FF;
+$snailr-navy: #16213E;
+$snailr-moss: #4CAF50;
+$snailr-earth: #8B6914;
+$snailr-surface: #0F3460;
+
+// CSS Custom Properties (available globally)
+:root {
+  --snailr-gold: #{$snailr-gold};
+  --snailr-deep: #{$snailr-deep};
+  --snailr-spiral: #{$snailr-spiral};
+  --snailr-moss: #{$snailr-moss};
+  --snailr-surface: #{$snailr-surface};
+  --snailr-navy: #{$snailr-navy};
+}

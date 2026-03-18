@@ -1,16 +1,58 @@
 Rails.application.routes.draw do
   devise_for :users
+
+  # Onboarding (public)
+  get "start", to: "onboarding_sessions#new", as: :start_onboarding
+  resources :onboarding_sessions, only: [ :create ] do
+    member do
+      patch :advance
+      post  :complete
+    end
+  end
+
+  # Dashboard tabs (authenticated)
+  get "today", to: "dashboard#today", as: :today
+  get "next",  to: "dashboard#next",  as: :next_challenges
+  get "later", to: "dashboard#later", as: :later
+
+  # Goals + Steps
+  resources :goals do
+    member do
+      post :generate_steps
+      patch :abandon
+    end
+    resources :steps, only: [ :create, :update, :destroy ] do
+      member do
+        patch :complete
+        patch :reorder
+      end
+      resources :sub_steps, only: [ :create, :update, :destroy ] do
+        member do
+          patch :complete
+        end
+      end
+    end
+    resources :quizzes, only: [ :show ] do
+      resources :quiz_answers, only: [ :create ]
+    end
+  end
+
+  # Daily challenges
+  resources :daily_challenges, only: [ :index, :show ] do
+    member do
+      patch :complete
+    end
+    collection do
+      get :random
+    end
+  end
+
+  # Gamification
+  get "profile", to: "profiles#show", as: :profile
+
+  # Brand offers
+  resources :brand_offers, only: [ :index, :show ]
+
   root to: "pages#home"
-  # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
-
-  # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
-  # Can be used by load balancers and uptime monitors to verify that the app is live.
   get "up" => "rails/health#show", as: :rails_health_check
-
-  # Render dynamic PWA files from app/views/pwa/* (remember to link manifest in application.html.erb)
-  # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
-  # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
-
-  # Defines the root path route ("/")
-  # root "posts#index"
 end

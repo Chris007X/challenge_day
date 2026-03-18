@@ -1,0 +1,18 @@
+<nav class="bottom-nav">
+  <%= link_to today_path, class: "bottom-nav__item #{current_page?(today_path) ? 'active' : ''}" do %>
+    <i class="fa-solid fa-sun"></i>
+    <span>Aujourd'hui</span>
+  <% end %>
+  <%= link_to next_challenges_path, class: "bottom-nav__item #{current_page?(next_challenges_path) ? 'active' : ''}" do %>
+    <i class="fa-solid fa-forward"></i>
+    <span>Ensuite</span>
+  <% end %>
+  <%= link_to later_path, class: "bottom-nav__item #{current_page?(later_path) || request.path.start_with?('/goals') ? 'active' : ''}" do %>
+    <i class="fa-solid fa-compass"></i>
+    <span>Plus tard</span>
+  <% end %>
+  <%= link_to new_goal_path, class: "bottom-nav__item bottom-nav__item--add" do %>
+    <i class="fa-solid fa-plus-circle"></i>
+    <span>Nouveau</span>
+  <% end %>
+</nav>

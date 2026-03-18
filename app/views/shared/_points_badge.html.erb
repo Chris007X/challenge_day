@@ -1,0 +1,5 @@
+<span class="points-badge">
+  <i class="fa-solid fa-star fa-xs"></i>
+  <%= user_points&.total_points || 0 %> pts
+  <span class="points-badge__level">niv. <%= user_points&.level || 1 %></span>
+</span>

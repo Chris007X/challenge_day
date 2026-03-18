@@ -1,0 +1,14 @@
+<div class="quiz-result" id="quiz-<%= quiz.id %>">
+  <p class="quiz-result__question"><%= quiz.question %></p>
+  <% if answer.correct? %>
+    <div class="quiz-result__correct">
+      <i class="fa-solid fa-circle-check me-2"></i>
+      Bonne réponse ! +<%= points %> pts
+    </div>
+  <% else %>
+    <div class="quiz-result__wrong">
+      <i class="fa-solid fa-circle-xmark me-2"></i>
+      Votre réponse : <%= answer.answer %>. Bonne réponse : <%= quiz.correct_answer %>
+    </div>
+  <% end %>
+</div>

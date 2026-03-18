@@ -1,0 +1,42 @@
+<div class="steps-section">
+  <div class="steps-header">
+    <h2 class="section-title">
+      <i class="fa-solid fa-list-check me-2"></i>Parcours
+    </h2>
+    <div class="sort-controls">
+      <span class="sort-label">Trier&nbsp;:</span>
+      <button class="sort-btn active" data-sort="chronological">Chrono</button>
+      <button class="sort-btn" data-sort="by_difficulty">Difficulté</button>
+      <button class="sort-btn" data-sort="by_time">Temps</button>
+    </div>
+  </div>
+
+  <div class="steps-list" id="steps-list">
+    <% steps.each do |step| %>
+      <%= render "steps/step_brick", step: step %>
+    <% end %>
+  </div>
+
+  <!-- Ajouter une étape -->
+  <div class="add-step-form" data-controller="toggle">
+    <button class="btn-add-step" data-action="click->toggle#toggle" data-toggle-target="trigger">
+      <i class="fa-solid fa-plus me-2"></i>Ajouter une étape
+      <span class="step-pts-hint">+5 pts</span>
+    </button>
+    <div data-toggle-target="content" style="display:none">
+      <%= form_with url: goal_steps_path(goal), method: :post, class: "add-step-inline" do |f| %>
+        <%= f.text_field :title, placeholder: "Titre de l'étape", class: "form-control snailr-input mb-2" %>
+        <%= f.text_area :description, placeholder: "Description (optionnel)", class: "form-control snailr-input mb-2", rows: 2 %>
+        <div class="add-step-meta">
+          <label>Difficulté:
+            <%= f.number_field :difficulty, min: 1, max: 5, value: 1, class: "form-control snailr-input-sm" %>
+          </label>
+          <label>Temps (min):
+            <%= f.number_field :time_required, min: 5, value: 30, class: "form-control snailr-input-sm" %>
+          </label>
+        </div>
+        <%= f.submit "Créer l'étape", class: "btn btn-snailr btn-sm" %>
+      <% end %>
+    </div>
+  </div>
+</div>

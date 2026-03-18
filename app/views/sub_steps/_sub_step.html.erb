@@ -1,0 +1,19 @@
+<div class="sub-step sub-step--<%= sub_step.status %>"
+     id="sub_step_<%= sub_step.id %>"
+     data-controller="sub-step"
+     data-sub-step-complete-url-value="<%= complete_goal_step_sub_step_path(sub_step.step.goal_id, sub_step.step_id, sub_step.id) %>">
+
+  <div class="sub-step__main" data-action="touchstart->sub-step#startPress touchend->sub-step#endPress touchcancel->sub-step#cancelPress click->sub-step#toggle">
+    <span class="sub-step__bullet">
+      <% if sub_step.completed? %>
+        <i class="fa-solid fa-check-circle text-success fa-xs"></i>
+      <% else %>
+        <i class="fa-regular fa-circle fa-xs"></i>
+      <% end %>
+    </span>
+    <span class="sub-step__title <%= sub_step.completed? ? 'text-decoration-line-through text-muted' : '' %>">
+      <%= sub_step.title %>
+    </span>
+    <span class="sub-step__pts"><%= sub_step.points_value %> pts</span>
+  </div>
+</div>

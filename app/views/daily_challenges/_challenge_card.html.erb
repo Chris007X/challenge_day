@@ -1,0 +1,32 @@
+<div class="challenge-card challenge-card--<%= user_challenge&.status || 'pending' %>"
+     id="challenge-<%= challenge.id %>">
+  <div class="challenge-card__header">
+    <% if challenge.category %>
+      <span class="challenge-category">
+        <i class="<%= challenge.category.icon %>"></i>
+        <%= challenge.category.name %>
+      </span>
+    <% end %>
+    <div class="challenge-difficulty">
+      <% challenge.difficulty.times do %>
+        <i class="fa-solid fa-bolt fa-xs"></i>
+      <% end %>
+    </div>
+  </div>
+
+  <h4 class="challenge-card__title"><%= challenge.title %></h4>
+  <p class="challenge-card__desc"><%= challenge.description %></p>
+
+  <div class="challenge-card__footer">
+    <span class="challenge-pts"><%= challenge.points_value %> pts</span>
+    <% if user_challenge&.completed? %>
+      <span class="challenge-done">
+        <i class="fa-solid fa-check-circle text-success me-1"></i>Complété !
+      </span>
+    <% else %>
+      <%= button_to complete_daily_challenge_path(challenge), method: :patch, class: "btn btn-complete-challenge" do %>
+        Valider
+      <% end %>
+    <% end %>
+  </div>
+</div>

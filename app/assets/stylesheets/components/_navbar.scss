@@ -10,3 +10,31 @@
 .navbar-lewagon .navbar-brand img {
   width: 40px;
 }
+
+// Snail-R Navbar
+.snailr-navbar {
+  background: white;
+  border-bottom: 1px solid #EEEEF8;
+  padding: 0 1rem;
+  min-height: 56px;
+
+  .snailr-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+
+    .snailr-logo { font-size: 1.5rem; }
+
+    .snailr-name {
+      font-size: 1.25rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, $snailr-spiral, $snailr-gold);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+  }
+
+  .navbar-right { margin-left: auto; }
+}

@@ -1,0 +1,47 @@
+<% content_for :title, "Nouvel objectif — Snail-R" %>
+
+<div class="container px-3 pt-3">
+  <div class="form-page-header">
+    <%= link_to later_path, class: "back-link" do %>
+      <i class="fa-solid fa-chevron-left me-1"></i>Retour
+    <% end %>
+    <h1 class="form-page-title">Nouvel objectif</h1>
+    <p class="form-page-hint">Gagnez 10 pts rien qu'en créant votre objectif !</p>
+  </div>
+
+  <%= simple_form_for @goal, html: { class: "snailr-form" } do |f| %>
+    <%= f.error_notification %>
+
+    <%= f.input :title, label: "Votre objectif", placeholder: "Courir un marathon, apprendre la guitare...", input_html: { class: "snailr-input", autofocus: true } %>
+
+    <%= f.input :description, label: "Décrivez votre objectif (optionnel)", placeholder: "Donnez du contexte...", as: :text, input_html: { class: "snailr-input", rows: 3 } %>
+
+    <div class="form-row-2">
+      <%= f.input :goal_type, label: "Type", collection: Goal.goal_types.map { |k, v| [k.humanize, k] }, include_blank: false, input_html: { class: "form-select snailr-select" } %>
+
+      <%= f.input :term, label: "Horizon", collection: [["Aujourd'hui", "short"], ["Cette semaine/mois", "medium"], ["Long terme", "long"]], include_blank: false, input_html: { class: "form-select snailr-select" } %>
+    </div>
+
+    <div class="form-row-2" id="short-term-fields">
+      <%= f.input :mood, label: "Mon humeur", collection: [["Énergisé·e", "energized"], ["Concentré·e", "focused"], ["Fatigué·e", "tired"], ["Anxieux/se", "anxious"], ["Neutre", "neutral"]], include_blank: false, input_html: { class: "form-select snailr-select" } %>
+
+      <%= f.input :time_available, label: "Temps disponible (min)", placeholder: "60", input_html: { class: "snailr-input" } %>
+    </div>
+
+    <%= f.input :category_id, label: "Catégorie", collection: @categories, value_method: :id, label_method: :name, include_blank: "Choisir...", input_html: { class: "form-select snailr-select" } %>
+
+    <%= f.input :target_date, label: "Date cible (optionnel)", input_html: { class: "snailr-input" } %>
+
+    <div class="form-check mt-3">
+      <%= f.check_box :ai_generated_steps, class: "form-check-input" %>
+      <%= f.label :ai_generated_steps, class: "form-check-label" do %>
+        <i class="fa-solid fa-wand-magic-sparkles me-1 text-warning"></i>
+        Générer automatiquement 5 étapes avec l'IA
+      <% end %>
+    </div>
+
+    <div class="form-actions">
+      <%= f.submit "Créer mon objectif", class: "btn btn-snailr btn-full mt-4" %>
+    </div>
+  <% end %>
+</div>

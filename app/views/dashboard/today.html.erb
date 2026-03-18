@@ -1,0 +1,58 @@
+<% content_for :title, "Aujourd'hui — Snail-R" %>
+
+<div class="dashboard-today">
+  <div class="container-fluid px-3 pt-3">
+    <div class="dashboard-header">
+      <h1 class="dashboard-title">Aujourd'hui</h1>
+      <p class="dashboard-date"><%= Date.current.strftime("%A %d %B") %></p>
+    </div>
+
+    <!-- Défis du jour -->
+    <% if @daily_challenges.any? %>
+      <section class="section-block">
+        <h2 class="section-title">
+          <i class="fa-solid fa-bolt text-warning me-2"></i>Défis du jour
+        </h2>
+        <div class="challenges-list" id="daily-challenges-list">
+          <% @daily_challenges.each do |challenge| %>
+            <% user_challenge = @user_daily_challenges[challenge.id] %>
+            <%= render "daily_challenges/challenge_card", challenge: challenge, user_challenge: user_challenge %>
+          <% end %>
+        </div>
+      </section>
+    <% end %>
+
+    <!-- Bouton propose un défi -->
+    <div class="propose-challenge">
+      <%= link_to random_daily_challenges_path, class: "btn btn-propose" do %>
+        <i class="fa-solid fa-dice me-2"></i>Propose-moi un défi
+      <% end %>
+    </div>
+
+    <!-- Objectifs du jour -->
+    <section class="section-block">
+      <div class="section-header">
+        <h2 class="section-title">
+          <i class="fa-solid fa-bullseye me-2"></i>Mes objectifs
+        </h2>
+        <%= link_to new_goal_path, class: "btn btn-snailr-sm" do %>
+          <i class="fa-solid fa-plus"></i>
+        <% end %>
+      </div>
+
+      <% if @goals.any? %>
+        <div class="goals-list">
+          <% @goals.each do |goal| %>
+            <%= render "goals/goal_card", goal: goal %>
+          <% end %>
+        </div>
+      <% else %>
+        <div class="empty-state">
+          <i class="fa-solid fa-seedling empty-icon"></i>
+          <p>Aucun objectif pour aujourd'hui</p>
+          <%= link_to "Créer un objectif", new_goal_path, class: "btn btn-snailr" %>
+        </div>
+      <% end %>
+    </section>
+  </div>
+</div>

@@ -1,0 +1,26 @@
+<% content_for :title, "Modifier — #{@goal.title}" %>
+
+<div class="container px-3 pt-3">
+  <div class="form-page-header">
+    <%= link_to @goal, class: "back-link" do %>
+      <i class="fa-solid fa-chevron-left me-1"></i>Retour
+    <% end %>
+    <h1 class="form-page-title">Modifier l'objectif</h1>
+  </div>
+
+  <%= simple_form_for @goal, html: { class: "snailr-form" } do |f| %>
+    <%= f.error_notification %>
+    <%= f.input :title, label: "Votre objectif", input_html: { class: "snailr-input" } %>
+    <%= f.input :description, as: :text, input_html: { class: "snailr-input", rows: 3 } %>
+    <div class="form-row-2">
+      <%= f.input :goal_type, collection: Goal.goal_types.map { |k, v| [k.humanize, k] }, include_blank: false, input_html: { class: "form-select snailr-select" } %>
+      <%= f.input :term, collection: [["Aujourd'hui", "short"], ["Cette semaine/mois", "medium"], ["Long terme", "long"]], include_blank: false, input_html: { class: "form-select snailr-select" } %>
+    </div>
+    <%= f.input :category_id, collection: @categories, value_method: :id, label_method: :name, include_blank: "Choisir...", input_html: { class: "form-select snailr-select" } %>
+    <%= f.input :target_date, input_html: { class: "snailr-input" } %>
+    <div class="form-actions">
+      <%= f.submit "Enregistrer", class: "btn btn-snailr btn-full mt-4" %>
+      <%= link_to "Abandonner l'objectif", abandon_goal_path(@goal), method: :patch, data: { confirm: "Abandonner cet objectif ?" }, class: "btn btn-outline-danger btn-full mt-2" %>
+    </div>
+  <% end %>
+</div>

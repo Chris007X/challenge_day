@@ -1,0 +1,82 @@
+<% content_for :title, "Mon profil — Snail-R" %>
+
+<div class="container-fluid px-3 pt-3">
+  <!-- En-tête profil -->
+  <div class="profile-header">
+    <div class="profile-avatar">
+      <i class="fa-solid fa-user-astronaut"></i>
+    </div>
+    <div class="profile-info">
+      <h1 class="profile-name"><%= current_user.email.split('@').first %></h1>
+      <div class="profile-level">Niveau <%= @user_points&.level || 1 %></div>
+    </div>
+  </div>
+
+  <!-- Points et niveau -->
+  <div class="points-card">
+    <div class="points-card__total">
+      <span class="points-card__number"><%= @user_points&.total_points || 0 %></span>
+      <span class="points-card__label">points</span>
+    </div>
+    <div class="points-card__progress">
+      <div class="progress snailr-progress">
+        <div class="progress-bar" style="width: <%= @user_points&.progress_to_next_level || 0 %>%"></div>
+      </div>
+      <small>Niveau <%= (@user_points&.level || 1) + 1 %> à <%= @user_points&.next_level_threshold || 100 %> pts</small>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-card__value"><%= @goals_stats[:total] %></div>
+      <div class="stat-card__label">Objectifs</div>
+    </div>
+    <div class="stat-card stat-card--success">
+      <div class="stat-card__value"><%= @goals_stats[:completed] %></div>
+      <div class="stat-card__label">Complétés</div>
+    </div>
+    <div class="stat-card stat-card--progress">
+      <div class="stat-card__value"><%= @goals_stats[:in_progress] %></div>
+      <div class="stat-card__label">En cours</div>
+    </div>
+  </div>
+
+  <!-- Badges -->
+  <section class="section-block">
+    <h2 class="section-title">
+      <i class="fa-solid fa-medal me-2"></i>Badges
+    </h2>
+    <div class="badges-grid">
+      <% @all_badges.each do |badge| %>
+        <% earned = @badges.include?(badge) %>
+        <div class="badge-card <%= earned ? 'badge-card--earned' : 'badge-card--locked' %>">
+          <div class="badge-icon"><%= badge.icon %></div>
+          <div class="badge-name"><%= badge.name %></div>
+          <% unless earned %>
+            <div class="badge-locked-hint"><i class="fa-solid fa-lock fa-xs"></i></div>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+  </section>
+
+  <!-- Transactions récentes -->
+  <section class="section-block">
+    <h2 class="section-title">
+      <i class="fa-solid fa-history me-2"></i>Historique des points
+    </h2>
+    <div class="transactions-list">
+      <% if @recent_transactions.any? %>
+        <% @recent_transactions.each do |tx| %>
+          <div class="transaction-item">
+            <span class="transaction-reason"><%= tx.reason %></span>
+            <span class="transaction-pts">+<%= tx.points %> pts</span>
+          </div>
+        <% end %>
+      <% else %>
+        <p class="text-muted">Aucune transaction pour le moment.</p>
+      <% end %>
+    </div>
+  </section>
+</div>

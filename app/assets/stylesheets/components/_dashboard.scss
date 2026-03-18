@@ -1,0 +1,191 @@
+// Dashboard
+.goals-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.goal-card {
+  background: white;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+  }
+
+  &__link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    padding: 14px 16px;
+  }
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+
+  &__meta {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  &__title {
+    font-weight: 700;
+    font-size: 1rem;
+    color: $snailr-deep;
+    margin-bottom: 12px;
+  }
+
+  &__footer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  &__steps-count {
+    font-size: 0.75rem;
+    color: #888;
+  }
+}
+
+.goal-category {
+  font-size: 0.7rem;
+  color: #888;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.goal-term {
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+
+  &--short { background: rgba($snailr-gold, 0.15); color: $snailr-earth; }
+  &--medium { background: rgba($snailr-spiral, 0.15); color: $snailr-spiral; }
+  &--long { background: rgba($snailr-moss, 0.15); color: darken($snailr-moss, 15%); }
+}
+
+.goal-status {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+
+  &--pending { background: #CCC; }
+  &--in_progress { background: $snailr-gold; }
+  &--completed { background: $snailr-moss; }
+  &--abandoned { background: #f44336; }
+}
+
+// Challenges
+.challenges-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.challenge-card {
+  background: white;
+  border-radius: 14px;
+  padding: 14px 16px;
+  border-left: 4px solid $snailr-gold;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+
+  &--completed { border-left-color: $snailr-moss; opacity: 0.8; }
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+
+  &__title {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: $snailr-deep;
+    margin-bottom: 4px;
+  }
+
+  &__desc {
+    font-size: 0.8rem;
+    color: #666;
+    margin-bottom: 10px;
+  }
+
+  &__footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+.challenge-category {
+  font-size: 0.7rem;
+  color: #888;
+}
+
+.challenge-difficulty {
+  i { color: $snailr-gold; font-size: 0.65rem; }
+}
+
+.challenge-pts {
+  font-weight: 700;
+  color: $snailr-gold;
+  font-size: 0.85rem;
+}
+
+.challenge-done {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: $snailr-moss;
+}
+
+.btn-complete-challenge {
+  background: $snailr-gold;
+  color: $snailr-deep;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 16px;
+  font-weight: 700;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover { background: darken($snailr-gold, 10%); }
+}
+
+// Propose challenge button
+.propose-challenge {
+  margin: 1rem 0;
+}
+
+.btn-propose {
+  width: 100%;
+  background: transparent;
+  border: 2px dashed $snailr-gold;
+  color: $snailr-gold;
+  border-radius: 12px;
+  padding: 12px;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  display: block;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: rgba($snailr-gold, 0.1);
+    color: $snailr-gold;
+  }
+}

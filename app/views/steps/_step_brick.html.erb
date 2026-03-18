@@ -1,0 +1,83 @@
+<div class="step-brick step-brick--<%= step.status %>"
+     id="step_<%= step.id %>"
+     data-controller="step-brick"
+     data-step-brick-complete-url-value="<%= complete_goal_step_path(step.goal_id, step.id) %>"
+     data-step-brick-step-id-value="<%= step.id %>">
+
+  <!-- Zone principale (click simple = expand) -->
+  <div class="step-brick__main" data-action="click->step-brick#expand touchstart->step-brick#startPress touchend->step-brick#endPress touchcancel->step-brick#cancelPress">
+    <div class="step-brick__left">
+      <div class="step-brick__position"><%= step.position %></div>
+      <div class="step-brick__content">
+        <h4 class="step-brick__title"><%= step.title %></h4>
+        <div class="step-brick__meta">
+          <div class="step-brick__difficulty">
+            <% 5.times do |i| %>
+              <span class="dot <%= i < step.difficulty ? '' : 'empty' %>"></span>
+            <% end %>
+          </div>
+          <% if step.time_required.present? && step.time_required > 0 %>
+            <span class="step-brick__time">
+              <i class="fa-regular fa-clock fa-xs"></i>
+              <%= step.time_required %> min
+            </span>
+          <% end %>
+          <span class="step-brick__pts"><%= step.points_value %> pts</span>
+        </div>
+      </div>
+    </div>
+    <div class="step-brick__status-icon">
+      <% if step.completed? %>
+        <i class="fa-solid fa-circle-check text-success"></i>
+      <% else %>
+        <i class="fa-regular fa-circle"></i>
+      <% end %>
+    </div>
+  </div>
+
+  <!-- Détails (cachés par défaut) -->
+  <div class="step-brick__details" data-step-brick-target="details">
+    <% if step.description.present? %>
+      <p class="step-brick__description"><%= step.description %></p>
+    <% end %>
+
+    <!-- Sous-étapes -->
+    <% if step.sub_steps.any? %>
+      <div class="sub-steps-list" id="sub-steps-<%= step.id %>">
+        <% step.sub_steps.each do |sub_step| %>
+          <%= render "sub_steps/sub_step", sub_step: sub_step %>
+        <% end %>
+      </div>
+    <% end %>
+
+    <!-- Actions -->
+    <% unless step.completed? %>
+      <div class="step-brick__actions">
+        <%= button_to complete_goal_step_path(step.goal_id, step.id), method: :patch, class: "btn btn-complete-step" do %>
+          <i class="fa-solid fa-check me-1"></i>Marquer complétée
+          <span class="step-pts">+<%= step.points_for_completion %> pts</span>
+        <% end %>
+        <button class="btn btn-add-substep" data-action="click->step-brick#toggleSubStepForm">
+          <i class="fa-solid fa-plus me-1"></i>Subdiviser
+        </button>
+      </div>
+
+      <div class="sub-step-form" data-step-brick-target="subStepForm" style="display:none">
+        <%= form_with url: goal_step_sub_steps_path(step.goal_id, step.id), method: :post, class: "add-substep-inline" do |f| %>
+          <%= f.text_field :title, placeholder: "Titre de la sous-étape", class: "form-control snailr-input mb-1" %>
+          <div class="d-flex gap-2 align-items-center mt-1">
+            <%= f.number_field :difficulty, min: 1, max: 5, value: 1, class: "form-control snailr-input-sm" %>
+            <%= f.number_field :time_required, min: 5, value: 15, placeholder: "min", class: "form-control snailr-input-sm" %>
+            <%= f.submit "Créer", class: "btn btn-snailr btn-sm" %>
+          </div>
+        <% end %>
+      </div>
+    <% end %>
+
+    <!-- Long press hint -->
+    <p class="step-brick__longpress-hint">
+      <i class="fa-solid fa-hand-pointer fa-xs"></i>
+      Appuyez longtemps pour marquer comme complétée
+    </p>
+  </div>
+</div>

@@ -1,0 +1,235 @@
+// Base styles for Snail-R
+
+body {
+  background-color: #F7F7FC;
+  font-family: 'Work Sans', sans-serif;
+}
+
+body.app-authenticated {
+  background-color: #F0F0F8;
+}
+
+.snailr-content {
+  min-height: calc(100vh - 56px);
+
+  &.with-bottom-nav {
+    padding-bottom: 80px;
+  }
+}
+
+// Buttons
+.btn-snailr {
+  background: linear-gradient(135deg, $snailr-spiral, darken($snailr-spiral, 15%));
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-weight: 600;
+  padding: 12px 24px;
+  transition: all 0.2s ease;
+
+  &:hover {
+    color: white;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 15px rgba($snailr-spiral, 0.4);
+  }
+}
+
+.btn-snailr-sm {
+  @extend .btn-snailr;
+  padding: 6px 14px;
+  font-size: 0.85rem;
+}
+
+.btn-outline-snailr {
+  background: transparent;
+  color: $snailr-spiral;
+  border: 2px solid $snailr-spiral;
+  border-radius: 12px;
+  font-weight: 600;
+  padding: 12px 24px;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: $snailr-spiral;
+    color: white;
+  }
+}
+
+.btn-full {
+  width: 100%;
+  text-align: center;
+}
+
+// Inputs
+.snailr-input {
+  border: 1.5px solid #E0E0EE;
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-size: 1rem;
+  transition: border-color 0.2s ease;
+
+  &:focus {
+    border-color: $snailr-spiral;
+    box-shadow: 0 0 0 3px rgba($snailr-spiral, 0.15);
+    outline: none;
+  }
+}
+
+.snailr-input-sm {
+  @extend .snailr-input;
+  padding: 6px 10px;
+  font-size: 0.875rem;
+  width: 70px;
+}
+
+.snailr-select {
+  @extend .snailr-input;
+}
+
+// Links
+.link-gold {
+  color: $snailr-gold;
+  text-decoration: none;
+
+  &:hover {
+    color: darken($snailr-gold, 10%);
+  }
+}
+
+// Section
+.section-block {
+  margin-bottom: 2rem;
+}
+
+.section-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: $snailr-deep;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+// Empty state
+.empty-state {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: #888;
+
+  .empty-icon {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: 1rem;
+    opacity: 0.4;
+  }
+
+  p {
+    font-size: 1.1rem;
+    margin-bottom: 1.5rem;
+  }
+}
+
+// Dashboard titles
+.dashboard-header {
+  margin-bottom: 1.5rem;
+}
+
+.dashboard-title {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: $snailr-deep;
+  margin-bottom: 0.25rem;
+}
+
+.dashboard-date {
+  color: #888;
+  font-size: 0.9rem;
+  margin-bottom: 0;
+}
+
+// Back link
+.back-link {
+  color: $snailr-spiral;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 1rem;
+
+  &:hover {
+    color: darken($snailr-spiral, 10%);
+  }
+}
+
+// Forms
+.form-page-header {
+  margin-bottom: 2rem;
+}
+
+.form-page-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: $snailr-deep;
+  margin-bottom: 0.25rem;
+}
+
+.form-page-hint {
+  color: $snailr-gold;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.snailr-form {
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+// Loading dots animation
+.loading-dots {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  margin-bottom: 0.5rem;
+
+  span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: $snailr-gold;
+    animation: loading-bounce 1.2s infinite;
+
+    &:nth-child(2) { animation-delay: 0.2s; }
+    &:nth-child(3) { animation-delay: 0.4s; }
+  }
+}
+
+@keyframes loading-bounce {
+  0%, 80%, 100% { transform: scale(0.8); opacity: 0.5; }
+  40% { transform: scale(1.2); opacity: 1; }
+}
+
+// Toggle controller
+[data-controller="toggle"] {
+  [data-toggle-target="content"] {
+    animation: fadeIn 0.3s ease;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}

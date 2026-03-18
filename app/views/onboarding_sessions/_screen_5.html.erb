@@ -1,0 +1,50 @@
+<div class="screen-5-content">
+  <div class="anchor-header">
+    <i class="fa-solid fa-anchor anchor-icon"></i>
+    <h2>Sauvegardez votre aventure</h2>
+    <p>Créez votre compte pour conserver votre spirale</p>
+  </div>
+
+  <div class="anchor-form" data-onboarding-target="anchorForm">
+    <div class="form-group mb-3">
+      <input type="email"
+             class="form-control snailr-input"
+             placeholder="votre@email.com"
+             data-onboarding-target="emailInput"
+             autocomplete="email" />
+    </div>
+    <div class="form-group mb-3">
+      <input type="password"
+             class="form-control snailr-input"
+             placeholder="Mot de passe (8 caractères min)"
+             data-onboarding-target="passwordInput"
+             autocomplete="new-password" />
+    </div>
+    <div class="form-group mb-4">
+      <input type="password"
+             class="form-control snailr-input"
+             placeholder="Confirmer le mot de passe"
+             data-onboarding-target="passwordConfirmInput"
+             autocomplete="new-password" />
+    </div>
+    <button class="btn-continue btn-full"
+            data-action="click->onboarding#createAccount"
+            data-onboarding-target="createBtn">
+      <i class="fa-solid fa-spiral me-2"></i>
+      Démarrer ma spirale
+    </button>
+    <p class="text-center mt-3">
+      <small>
+        Déjà un compte ?
+        <%= link_to "Se connecter", new_user_session_path, class: "link-gold" %>
+      </small>
+    </p>
+  </div>
+
+  <div class="anchor-loading" data-onboarding-target="anchorLoading" style="display:none">
+    <div class="loading-dots"><span></span><span></span><span></span></div>
+    <p>Création de votre spirale...</p>
+  </div>
+
+  <div id="anchor-errors" class="alert alert-danger mt-3" style="display:none"></div>
+</div>

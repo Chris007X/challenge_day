@@ -1,2 +1,35 @@
-<h1>Pages#home</h1>
-<p>Find me in app/views/pages/home.html.erb</p>
+<% content_for :title, "Snail-R — Transformez vos intentions en chemin" %>
+
+<div class="home-hero">
+  <div class="home-spiral-bg">
+    <canvas id="home-spiral-canvas" data-controller="spiral"></canvas>
+  </div>
+  <div class="home-content">
+    <div class="home-logo">🌀</div>
+    <h1 class="home-title">Snail-R</h1>
+    <p class="home-tagline">Transformez vos intentions en chemin</p>
+    <p class="home-desc">
+      Définissez vos envies, défis et projets.<br>
+      L'IA les découpe en étapes actionnables.<br>
+      Gagnez des points et récompenses à chaque progression.
+    </p>
+    <div class="home-cta">
+      <%= link_to "Commencer gratuitement", start_onboarding_path, class: "btn btn-snailr btn-lg" %>
+      <%= link_to "Se connecter", new_user_session_path, class: "btn btn-outline-snailr btn-lg" %>
+    </div>
+    <div class="home-features">
+      <div class="home-feature">
+        <i class="fa-solid fa-wand-magic-sparkles"></i>
+        <span>IA génère votre parcours</span>
+      </div>
+      <div class="home-feature">
+        <i class="fa-solid fa-star"></i>
+        <span>Points et badges</span>
+      </div>
+      <div class="home-feature">
+        <i class="fa-solid fa-bolt"></i>
+        <span>Défis quotidiens</span>
+      </div>
+    </div>
+  </div>
+</div>

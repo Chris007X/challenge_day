@@ -1,0 +1,49 @@
+// Bottom navigation (iOS style)
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: white;
+  border-top: 1px solid #EEEEF8;
+  display: flex;
+  z-index: 100;
+  padding-bottom: env(safe-area-inset-bottom, 0);
+  box-shadow: 0 -4px 20px rgba(0,0,0,0.08);
+
+  &__item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 0;
+    text-decoration: none;
+    color: #BBB;
+    font-size: 0.65rem;
+    font-weight: 600;
+    gap: 4px;
+    transition: color 0.2s ease;
+
+    i {
+      font-size: 1.2rem;
+      transition: transform 0.2s ease;
+    }
+
+    &.active {
+      color: $snailr-spiral;
+      i { transform: scale(1.1); }
+    }
+
+    &:hover { color: $snailr-spiral; }
+
+    &--add {
+      color: $snailr-gold;
+
+      i { font-size: 1.4rem; }
+
+      &.active { color: $snailr-gold; }
+      &:hover { color: darken($snailr-gold, 10%); }
+    }
+  }
+}

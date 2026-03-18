@@ -1,0 +1,27 @@
+<% content_for :title, "Défis du jour — Snail-R" %>
+
+<div class="container-fluid px-3 pt-3">
+  <div class="dashboard-header">
+    <h1 class="dashboard-title">Défis du jour</h1>
+    <p class="dashboard-date"><%= Date.current.strftime("%A %d %B") %></p>
+  </div>
+
+  <% if @challenges.any? %>
+    <div id="daily-challenges-list">
+      <% @challenges.each do |challenge| %>
+        <%= render "daily_challenges/challenge_card", challenge: challenge, user_challenge: @user_challenges[challenge.id] %>
+      <% end %>
+    </div>
+  <% else %>
+    <div class="empty-state">
+      <i class="fa-solid fa-calendar-xmark empty-icon"></i>
+      <p>Aucun défi disponible aujourd'hui</p>
+    </div>
+  <% end %>
+
+  <div class="propose-challenge mt-4">
+    <%= link_to random_daily_challenges_path, class: "btn btn-propose" do %>
+      <i class="fa-solid fa-dice me-2"></i>Propose-moi un défi
+    <% end %>
+  </div>
+</div>

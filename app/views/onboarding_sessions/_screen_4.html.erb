@@ -1,0 +1,24 @@
+<div class="screen-4-content">
+  <div class="quiz-header">
+    <i class="fa-solid fa-brain quiz-icon"></i>
+    <h2>Quiz Flash</h2>
+    <p>2 questions pour valider votre parcours</p>
+  </div>
+
+  <div id="quiz-container" data-onboarding-target="quizContainer">
+    <div class="quiz-loading">
+      <div class="loading-dots"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+
+  <div class="quiz-score" data-onboarding-target="quizScore" style="display:none">
+    <div class="score-animation">
+      <span class="score-pts" data-onboarding-target="scorePts">+0 pts</span>
+      <p>accumulés pour votre compte</p>
+    </div>
+    <button class="btn-continue" data-action="click->onboarding#goToScreen5">
+      Sauvegarder ma progression
+      <i class="fa-solid fa-arrow-right ms-2"></i>
+    </button>
+  </div>
+</div>
