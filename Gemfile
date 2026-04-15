@@ -49,7 +49,7 @@ gem "sassc-rails"
 gem "ruby-openai"
 gem "acts_as_list"
 gem "pundit"
-gem "pagy", "~> 9.3"
+gem "pagy", "~> 43.5"
 
 group :development, :test do
   gem "dotenv-rails"
